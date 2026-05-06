@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 1.1 - Cướp dữ liệu (Fetch API)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #222; color: #fff; }
+        .box { padding: 15px; border: 2px dashed #4CAF50; margin-top: 10px; background: #333; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+
+    <h1>Bài 1.1: Fetch API</h1>
+    <p>Nhiệm vụ: Bấm nút dưới đây để ra lệnh cho Javascript "chạy" đi lấy dữ liệu từ một trang web khác mang về đây.</p>
+    
+    <button id="btn-lay-data">Cướp dữ liệu ngay!</button>
+    
+    <!-- Dữ liệu lấy về sẽ được hiện ở đây -->
+    <div id="ket-qua" class="box">Chưa có gì cả...</div>
+
+    <script>
+        // BƯỚC 1: Tìm cái nút trên HTML
+        const nutBam = document.getElementById('btn-lay-data');
+        const choHienThi = document.getElementById('ket-qua');
+
+        // BƯỚC 2: Khi nào nút bị click, thì làm gì đó...
+        nutBam.addEventListener('click', function() {
+            choHienThi.innerHTML = "Đang đi lấy dữ liệu... Đợi xíu nha...";
+            
+            // BƯỚC 3: Dùng FETCH đi cướp dữ liệu (Ở đây ta lấy một câu đùa (Joke) ngẫu nhiên)
+            fetch('https://official-joke-api.appspot.com/random_joke')
+                .then(function(phanHoi) {
+                    // Trạm trung chuyển: Dịch cục dữ liệu vừa lấy về thành JSON (cho dễ đọc)
+                    return phanHoi.json(); 
+                })
+                .then(function(duLieuDaDich) {
+                    // Dữ liệu đã về tới nơi an toàn! Giờ chỉ việc in ra màn hình.
+                    // duLieuDaDich chứa 2 món: 'setup' (mở bài) và 'punchline' (kết bài)
+                    
+                    const cauNoi = "<strong>Hỏi:</strong> " + duLieuDaDich.setup + "<br><br><strong>Đáp:</strong> " + duLieuDaDich.punchline;
+                    choHienThi.innerHTML = cauNoi;
+                })
+                .catch(function(loi) {
+                    choHienThi.innerHTML = "Lỗi rồi, ông bảo vệ bắt lại rồi: " + loi;
+                });
+        });
+    </script>
+</body>
+</html>
